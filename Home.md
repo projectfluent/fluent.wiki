@@ -1,5 +1,3 @@
-## Fluent
-
 Fluent is a localization paradigm designed to unleash the expressive power of natural language translations. 
 
 ## Background
