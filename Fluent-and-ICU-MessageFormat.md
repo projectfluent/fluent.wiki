@@ -6,14 +6,14 @@ At the same time, it does have a few fundamental differences:
 |                           | MessageFormat                          | Fluent                                        |
 |---------------------------|----------------------------------------|-----------------------------------------------|
 | API design focus          | C++ and Java                           | the Web, JavaScript, Python and Rust          |
-| Syntax                    | concise, hard to read and edit         | human readable, easy to read/edit             |
+| Syntax                    | focus on conciseness                   | focus on readability                          |
 | Syntax scope              | per message                            | per list of messages (resource)               |
-| Error recovery            | Fragile                                | Resilient, strong recovery logic              |
-| Compound Messages         | none                                   | Value + attributes per message                |
-| Multiline / DOM Fragments | Complex syntax, hard to mix with DOM   | Easy syntax, DOM Overlays                     |
-| BiDi                      | none                                   | Bidirectional isolation                       |
-| Intl Formatters           | Explicit                               | Explicit and implicit                         |
-| Formatting Control        | Only the developer controls formatting | Localizer has limited control over formatting |
+| Error recovery            | fragile                                | resilient, strong recovery logic              |
+| Compound Messages         | none                                   | value + attributes per message                |
+| Multiline                 | no explicit solution                   | built-in support                              |
+| BiDi                      | none                                   | bidirectional isolation                       |
+| Intl Formatters           | explicit                               | explicit and implicit                         |
+| Formatting Control        | only the developer controls formatting | localizer has limited control over formatting |
 
 # API design focus
 
