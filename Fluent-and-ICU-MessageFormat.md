@@ -32,7 +32,7 @@ It also reuses concepts and syntactic choices from other technologies that the u
 # Syntax scope
 
 MessageFormat choice to define syntax on the level of a single message goes against our design goals of making the format editable by hand.
-Messages encoded in MessageFormat must be stored in a separate container format like MessageResource, JSON or XML which require any reader to perform a double-parsing as they have to keep both formats - the container and the message - in mind.
+Messages encoded in MessageFormat must be stored in a separate container format like ResourceBundle, JSON or XML which require any reader to perform a double-parsing as they have to keep both formats - the container and the message - in mind.
 That makes editing by hand impractical and pushes all uses of MessageFormat to use strong tooling.
 
 Fluent syntax operates on per-resource basis, allowing for a single syntax to write lists of messages. This design decision enable additional features like Sections, and comments that are attached to messages or groups of messages.
