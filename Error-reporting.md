@@ -41,7 +41,7 @@ SyntaxError {
     message,
     lineNumber,
     columnNumber,
-    span: { from, to },
+    span: { from, to, lineno },
 }
 ```
 
@@ -50,8 +50,8 @@ The `span` field defines the bounds of a slice of `source` corresponding to the 
 In the future, we can add another fields, `labels`, which provide more information about the error: the reason why it happened and a suggestion about how to fix it.
 
 ```diff
-     span: { from, to },
-+    labels: [ { message, from, to }, … ]
+     span: { from, to, lineno },
++    labels: [ { message, from, to, lineno }, … ]
  }
 ```
 
