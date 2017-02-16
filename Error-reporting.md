@@ -17,9 +17,10 @@ The AST node `Resource` would be described as follows:
 
 ```diff
  export class Resource extends Node {
-     constructor(body = [], comment = null) {
+-    constructor(body = [], comment = null) {
 -        super(body, comment);
-+        super(body, comment, source, annotations);
++    constructor(body = [], comment = null, annotations = [], source = '') {
++        super();
          this.type = 'Resource';
          this.body = body;
          this.comment = comment;
