@@ -46,6 +46,7 @@ When translations come from non-technical people, any error on the input will co
 Fluent, like CSS, follows [The Robustness Principle](https://en.wikipedia.org/wiki/Robustness_principle) aiming to be lenient in what it accepts and strict in what it produces.
 It degrades gracefully, throwing away only the minimal amount of syntax and and attempts to recover from errors on multiple levels.
 That means that most errors will result in degraded quality of the message, but never in an empty string in the UI.
+The syntax and API are also designed with tooling support in mind, making it easy for tools to aid the localizer while translating and warn against potential errors.
 
 # Compound Messages
 
