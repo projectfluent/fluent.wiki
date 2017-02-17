@@ -1,6 +1,6 @@
 One of the core principles of Fluent is to provide good basis for excellent error fallback and error reporting.  To this end, the AST parser needs to return all the essential information about errors which can then be used to create helpful error messages and hints.
 
-Below is a proposal of the data model for the AST errors.  For convenience, it uses JavaScript and JSON.
+Below is a description of the data model for the AST errors as implemented in https://github.com/projectfluent/fluent.js/pull/7.
 
 ## API
 
@@ -13,46 +13,75 @@ const resource = parse(source_string);
 
 ## Resource
 
-The AST node `Resource` would be described as follows:
+The AST node `Resource` is described as follows:
 
 ```diff
  export class Resource extends Node {
 -    constructor(body = [], comment = null) {
 -        super(body, comment);
-+    constructor(body = [], comment = null, annotations = [], source = '') {
++    constructor(body = [], comment = null, source = '') {
 +        super();
          this.type = 'Resource';
          this.body = body;
          this.comment = comment;
 +        this.source = source;
-+        this.annotations = annotations;
     }
 } 
 ```
 
+## Entries
+
+`Entry` instances now have a `span: { from, to }` field. `from` and `to` are positions relative to the start of the file.
+
+```json
+{
+    "type": "Message",
+    "annotations": [],
+    "id": {
+        "type": "Identifier",
+        "name": "hello-world"
+    },
+    "value": {
+        "type": "Pattern",
+        "elements": [
+            {
+                "type": "StringExpression",
+                "value": "Hello, world!"
+            }
+        ],
+        "quoted": false
+    },
+    "attributes": null,
+    "comment": null,
+    "span": {
+        "from": 44,
+        "to": 71
+    }
+},
+```
+
 ## Annotations
 
-In the first iteration Annotations are instances of `SyntaxError`.  In the future we might introduce a generic `Annotation` class and subclass `Error`, `Warning` and `Notes` from it.
+Parsing errors are now collected into the `annotations` field of `Entry` instances.  In the future, we can add warnings and notes there, too.  We can also consider adding another field, `labels`, which provide more information about the error: the reason why it happened and a suggestion about how to fix it.
 
-```
-SyntaxError {
-    code,
-    name,
-    message,
-    lineNumber,
-    columnNumber,
-    span: { from, to, lineno },
-}
-```
-
-The `span` field defines the bounds of a slice of `source` corresponding to the `Entry` instance in which the error occurred.
-
-In the future, we can add another fields, `labels`, which provide more information about the error: the reason why it happened and a suggestion about how to fix it.
-
-```diff
-     span: { from, to, lineno },
-+    labels: [ { message, from, to, lineno }, … ]
- }
+```json
+{
+    "type": "Junk",
+    "annotations": [
+        {
+            "message": "Missing field",
+            "name": "ParseError",
+            "pos": 85
+        }
+    ],
+    "content": "hello-world Hello, world!\n\n",
+    "span": {
+        "from": 73,
+        "to": 100
+    }
+},
 ```
 
-The `from` and `to` fields are offsets relative to the beginning of `source`.
+## Positions
+
+`fluent-syntax` exposes two helpers: `lineOffset(source, pos)` and `columnOffset(source, pos)`, both returning 0-based offset numbers.  They may be used to place gutter markers in editors or to calculate the number of context lines to show around an error.
