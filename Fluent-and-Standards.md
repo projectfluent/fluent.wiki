@@ -4,7 +4,7 @@ That allows Project Fluent to isolate its area of responsibility to handling loc
 
 Project Fluent is designed with the plan to put its components on the standardization path as well.
 
-# In-dept dive into relationships
+# In-depth dive into relationships
 
 ## Unicode
 
