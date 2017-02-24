@@ -17,12 +17,12 @@ That means, among other things, that we separate areas of concern between what s
 
 While it's not a hard dependency, if the user will want to bind a different database with Fluent, we expect that this database will be able to provide similar data to what CLDR covers.
 
-For example, Project Fluent pluralization abilities depend on the plural categories defined in LDML and is compatible with pluralization rules stores in CLDR.
+For example, Project Fluent pluralization abilities depend on the plural categories defined in LDML and is compatible with the pluralization rules stored in CLDR.
 Users can compose Project Fluent with other ways to provide pluralization, but we will not aim to directly support multiple intl backends.
 
 ## ECMA 402
 
-We treat ECMA402 API as the primary API reference point and tightly bind our Intl bindings to work with ECMA402 APIs.
+We treat ECMA402 API as the primary API reference point and tightly bind our intl bindings to work with ECMA402 APIs.
 
 We see ECMA402 as a good iterative step over ICU that's tailored for the modern Web ecosystem and that makes it a great match for Project Fluent.
 
@@ -35,13 +35,13 @@ We do not impose a strong dependency on ICU and we do not expect users to requir
 * we put effort into ensuring that Project Fluent compose with ICU well
 * we use it as a reference point for designing our APIs
 
-That means that we treat ICU as a reference example for an Internationalization API due to it's great industry backing, tight integration with CLDR and excellent bindings into multiple programming languages.
+That means that we treat ICU as a reference example for an Internationalization API due to it's great industry backing, tight integration with CLDR, and excellent bindings into multiple programming languages.
 
-For all implementations that do not provide ECMA402 API directly, we expect to develop thin wrappers around ICU as the easiest way to provide the Intl functionality in Project Fluent.
+For all implementations that do not provide the ECMA402 API directly, we expect to develop thin wrappers around ICU as the easiest way to provide the intl functionality in Project Fluent.
 
 ## W3C
 
-Project Fluent aims to be an answer to the needs of multilingual web UIs and as such, we intend to compose well with HTML, DOM and other W3C/WHATWG standards.
+Project Fluent aims to be an answer to the needs of multilingual Web UIs and as such, we intend to compose well with HTML, DOM and other W3C/WHATWG standards.
 
 In particular, we are staying in close sync and follow W3C recommendations for [Language Tags and Locale Identifiers](https://www.w3.org/TR/ltli/) and [BiDi](https://www.w3.org/International/articles/inline-bidi-markup/) recommendations.
 
