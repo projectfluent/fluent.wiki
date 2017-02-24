@@ -51,7 +51,7 @@ Project Fluent brings a new paradigm to the layer of software localization and t
 
 ## Localization syntax
 
-We recognize previous localization data formats like MessageFormat and XLIFF, but we believe it is necessary for our goals to design a new syntax.
+We recognize previous localization data formats like MessageFormat and Gettext, but we believe it is necessary for our goals to design a new syntax.
 The relationship between Project Fluent data format and MessageFormat [is documented here](https://github.com/projectfluent/fluent/wiki/Fluent-and-ICU-MessageFormat).
 
 ## Localization strategies
