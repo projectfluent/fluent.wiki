@@ -12,7 +12,7 @@ Project Fluent follows Unicode Standard in almost all areas. In particular, we f
 
 ## CLDR
 
-Project Fluent treats CLDR as the reference database for localization data and shapes its APIs to be compatible with with the data models from CLDR (and LDML).
+Project Fluent treats CLDR as the reference database for localization data and shapes its APIs to be compatible with the data models from CLDR (and LDML).
 That means, among other things, that we separate areas of concern between what should be stored as localization data, and what should be internationalization data by looking up at the CLDR tables.
 
 While it's not a hard dependency, if the user will want to bind a different database with Fluent, we expect that this database will be able to provide similar data to what CLDR covers.
