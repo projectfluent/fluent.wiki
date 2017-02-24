@@ -2,7 +2,7 @@ One of the core design principles for Project Fluent is to align it with current
 
 That allows Project Fluent to isolate its area of responsibility to handling localization process, and leaving all internationalization related issues to their designated processes and APIs.
 
-Project Fluent is also designed with the plan to put its components on the standardization path as well.
+Project Fluent is designed with the plan to put its components on the standardization path as well.
 
 # In-dept dive into relationships
 
