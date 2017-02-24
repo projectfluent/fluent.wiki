@@ -43,7 +43,7 @@ For all implementations that do not provide the ECMA402 API directly, we expect 
 
 Project Fluent aims to be an answer to the needs of multilingual Web UIs and as such, we intend to compose well with HTML, DOM and other W3C/WHATWG standards.
 
-In particular, we are staying in close sync and follow W3C recommendations for [Language Tags and Locale Identifiers](https://www.w3.org/TR/ltli/) and [BiDi](https://www.w3.org/International/articles/inline-bidi-markup/) recommendations.
+In particular, we are staying in close sync and follow W3C recommendations for [Language Tags and Locale Identifiers](https://www.w3.org/TR/ltli/), [Internationalization Best Practices for Spec Developers](https://www.w3.org/TR/international-specs/) and [BiDi](https://www.w3.org/International/articles/inline-bidi-markup/) recommendations.
 
 # Areas of innovation
 
