@@ -23,7 +23,7 @@ The design of Fluent is centered around the following five concepts: Control and
 
 The intended outcome of Project Fluent is a syntax for describing translation resources and a low-level API for formatting translations into strings.
 
-* [Syntax specification](https://github.com/projectfluent/fluent/tree/master/syntax)
+* [Syntax specification](https://github.com/projectfluent/fluent)
 * Requirements and good practices for API implementations
 * Reference [implementation in JavaScript](https://github.com/projectfluent/fluent.js)
 * [Implementation in Python](https://github.com/projectfluent/python-fluent)
