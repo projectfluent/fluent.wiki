@@ -39,7 +39,7 @@ _Solution_: None yet, but we're working on designing the [extraction from source
 
 _Problem_:  You'd like to notify localizers when translations require updating or create a build-step which merges each locale's localization files with your source language, thus providing a rudimentary build-time fallback mechanism.  Or you'd like to perform a similar fallback optimization in a ServiceWorker which would benefit from knowing the current user's preferred language fallback order.
 
-_Solution_:  None yet. Fluent is designed to be agnostic with regards to the localization cycle and can be used with any process.  We'd like to see the ecosystem of tools around Fluent grow organically.  We've created [fluent-syntax](https://github.com/projectfluent/fluent.js/tree/master/fluent-syntax) in JavaScript, [python-fluent](https://github.com/projectfluent/python-fluent) in Python and [fluent-rs](https://github.com/projectfluent/fluent-rs) in Rust to provide the building blocks.  We'll be happy to consider 
+_Solution_:  None yet. Fluent is designed to be agnostic with regards to the localization cycle and can be used with any process.  We'd like to see the ecosystem of tools around Fluent grow organically.  We've created [fluent-syntax](https://github.com/projectfluent/fluent.js/tree/master/fluent-syntax) in JavaScript, [python-fluent](https://github.com/projectfluent/python-fluent) in Python and [fluent-rs](https://github.com/projectfluent/fluent-rs) in Rust to provide the building blocks. 
 
 ## Authoring Translations
 
