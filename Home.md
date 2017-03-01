@@ -17,15 +17,7 @@ Non-Goals
 
 ## Design Philosophy
 
-Localization is an essential part of the user's experience. The localizers should have control over the translation and be able to adapt it easily to the circumstances and external arguments.
-
-Simple things are simple and complex things are possible. The syntax used for describing translations is easy to read and understand. At the same time it allows, when necessary, to represent complex concepts from natural languages like gender, plurals, conjugations, and others. The syntax is designed for reading first, editing second, writing from scratch last. A localizer not familiar with it should be able to write their own translation by looking at other translations in the file and copying-and-pasting. The syntax should allow good error recovery: an error in one message should not break the whole file and should resume normal parsing as soon as possible and with as few losses as possible.
-
-Each language is isolated and the localization logic of one language doesn't leak into other other languages nor into the source code.
-
-Translations are objects with values and additional data which can be mapped to attributes of UI widgets and components.
-
-The project builds on top of established resources like Unicode, ICU and CLDR. 
+The design of Fluent is centered around the following five concepts: Control and Isolation, Simplicity, Tolerance, Modularity and composability, and The Principle of Least Power.  See the [Design Principles](https://github.com/projectfluent/fluent/wiki/Design-Principles) document for more details.
 
 ## Project Pillars
 
