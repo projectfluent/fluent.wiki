@@ -88,7 +88,7 @@ At the core of Fluent are the syntax and the formatting spec.  The Fluent spec i
 
 ## Bindings & Integrations
 
-Fluent is designed to be minimalist and composable. It's a low-level base on top of which more advanced solutions can be built.  Some of them may be considered for standards in the future.
+Fluent is [designed to be minimalist and composable](https://github.com/projectfluent/fluent/wiki/Design-Principles). It's a low-level base on top of which more advanced solutions can be built.  Some of them may be considered for standards in the future.
 
 ### HTML/DOM Bindings
 
