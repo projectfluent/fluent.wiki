@@ -76,36 +76,31 @@ We intend to keep it flexible in order to allow for fitting it into different re
 We consider the current state of localization tooling, both the translator aiding tools and release management tools to be very limiting. We see it as a major obstacle in the ability to advance the localization frameworks and the quality of software translation itself.
 We're experimenting with [new UI and workflow paradigms](http://horv.at/blog/designing-cat-tool-ui-for-l20n/) that will make working with Project Fluent easier while at the same time allowing for better translations and better software quality.
 
-# Standardization path for Fluent
+# Standardization Path for Fluent
 
 We target Project Fluent for the future Web Localization proposal. We're designing our APIs and components in a way that allows for easy composition with other Internationalization Standards like ECMA402 and ICU.
 
-In particular:
+## Fluent Syntax and Formatting Spec
 
-## Fluent Syntax
+At the core of Fluent are the syntax and the formatting spec.  The Fluent spec is designed with the following goal in mind: to be offered as a foundation for the future ICU localization data format and ECMA402/W3C localization data format.
 
-We target Fluent Syntax to be offered as a foundation for the future ICU localization data format and ECMA402/W3C localization data format.
+`fluent.js` is the reference implementation of Fluent. It is developed as a polyfill of the future ECMA402 Localization API.  `fluent-rs` is an experiment written in Rust demonstrating the feasibility of implementing Fluent natively in the browser.
 
-## Fluent API
+## Bindings & Integrations
 
-We design Fluent API to be a good target for the future ECMA402 Localization API.
+Fluent is designed to be minimalist and composable. It's a low-level base on top of which more advanced solutions can be built.  Some of them may be considered for standards in the future.
 
-## Fluent HTML/DOM bindings
+### HTML/DOM Bindings
 
-We hope to work with the Web community to design the DOM bindings in a way that will make them a good candidate for the future HTML/DOM L10n Standard.
+We hope to work with the Web community to design the DOM bindings in a way that will make them a good candidate for the future HTML/DOM L10n Standard.  This includes designing a way to localize DOM fragments (with multiple children) in a secure manner which doesn't break event listeners and allows translations to use a [a limited set of text-level elements](https://www.w3.org/TR/html5/text-level-semantics.html).  See [L20n's DOM overlays](https://github.com/l20n/spec/blob/master/dom-overlays.markdown) for prior work.
 
-## Rust bindings
+### Web Front-End Framework Bindings
 
-We plan to offer fluent-rs as a fully functional localization framework for Rust.
+We intend to work with the frameworks communities to develop idiomatic bindings and establish Project Fluent as a viable solution for localization.  At the moment we're targeting the following frameworks:
 
-## Frameworks bindings
-
-We intend to work with the frameworks communities to develop well fitting bindings and constitute Project Fluent as a referential solution for localization of software developed in those bindings.
-
-At the moment we're targeting the following frameworks:
 * [React](https://github.com/projectfluent/fluent.js/tree/master/fluent-react)
 * Ember
-* Django
 * Angular
+* Django
 
-but we're open to work with any interested framework.
+We're open to work with any interested framework to create new Fluent integrations.
