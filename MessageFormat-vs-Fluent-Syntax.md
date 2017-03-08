@@ -20,7 +20,7 @@ emails = { $unreadEmails ->
 
 Our main problem with MessageFormat is that it's syntax mixes translatable and non-translatable pieces together.
 
-In MessageFormat `{You` is to be translated, but `{unreadEmails` is not to be translated. Also `plural` and `one` are not to be translated.
+In MessageFormat `{You` is to be translated, but `{unreadEmails` and {date are not to be translated. Also `plural` and `one`, despite looking like regular English words, are not to be translated.
 
 In Fluent we focused on annotating non-translatable elements that may be taken for common words with sigils in order to maximize the chance that the reader will recognize them as `special` and not try to translate.
 In the example above, variables are annotated with `$`, variants with `[]`, keyword has ':', keyword value is in `"`, and the function name is all-caps.
