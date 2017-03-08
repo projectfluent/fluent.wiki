@@ -19,8 +19,8 @@ Fourth pillar is the heavy use of syntactic aids for recovery purposes. Not only
 
 Fifth pillar is last resort recovery. Fluent is designed with a focus on the experience of the end user in the error scenario, and the users ability to understand as much of the UI as possible even when all things break down.
 For that reason, Fluent recovers from broken expressions by presenting a readable form of the expression it could not resolve, for example a variable ID, or message reference.
-In the complete breakage scenario where no value can be resolved out of the Message, or when no fallback language contains a missing message, it returns an ID of the message in place of the value, which is a significant improvement for the user over an empty string most translation systems return.
-Additionally, the concept of `compound messages` allows Fluent to use one of the user-visible attributes instead of the value for displaying the last-resort message. For example, HTML input localized with Fluent, in case of a missing message, will display the ID as `placeholder` instead of as content.
+In the complete breakage scenario where no value can be resolved out of the Message or when no fallback language contains a missing message, Fluent vision is to make bindings return an ID of the message in place of the value, which is a significant improvement for the user over an empty string most translation systems return.
+Additionally, the concept of `compound messages` allows Fluent bindings to use one of the user-visible attributes instead of the value for displaying the last-resort message. For example, HTML input localized with Fluent, in case of a missing message, will display the ID as `placeholder` instead of as content.
 
 # Error reporting
 
