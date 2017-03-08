@@ -46,13 +46,21 @@ It also enables referencing one message from another from within the syntax.
 # Error recovery
 
 MessageFormat is a strict format for what it accepts on the input and that, combined with a complex syntax makes the system relatively fragile.
+
 When translations come from non-technical people, any error on the input will completely reject the message with no logic for recovery. That means that any error on any level ends up with high-cost consequence in form of missing string in the product.
+
 On top of that, MessageFormat requires the user to encapsulate the messages in another format like `JSON` or `XML`. Those formats were not designed with error recovery in mind, which means that any error syntax on that level makes the whole resource file useless.
 
+
 Fluent, like CSS, follows [The Robustness Principle](https://en.wikipedia.org/wiki/Robustness_principle) aiming to be lenient in what it accepts and strict in what it produces.
+
 It degrades gracefully, throwing away only the minimal amount of syntax and and attempts to recover from errors on multiple levels.
+
 That means that most errors will result in degraded quality of the message, but never in an empty string in the UI.
+
 The syntax and API are also designed with tooling support in mind, making it easy for tools to aid the localizer while translating and warn against potential errors.
+
+You can read more about the vision of error recovery in Fluent in the [[Error Handling]] document.
 
 # Compound Messages
 
@@ -88,6 +96,8 @@ MessageFormat has not been designed with bidirectional text support in mind. It 
 
 Fluent supports [Unicode BDI/FSI control codes](http://unicode.org/reports/tr9/#Directional_Formatting_Characters) when working with placeables, allowing for high quality bidirectional localization.
 
+You can read more about Fluent's approach to BiDi in the [[BiDi in Fluent]] article.
+
 # Intl Formatters
 
 MessageFormat provides support for multiple Intl formatters like NUMBER, DATE and TIME, but the syntax for using formatters is unfamiliar for new users and inconsistent with the rest of the format.
@@ -97,6 +107,8 @@ Cumbersome syntax for using formatters increases the toll on the reader and play
 Fluent not only supports more formatters and has well designed API for extending functions, but also has clean logic for using formatters implicitly which increases the readability of the format and makes it easier to work with it by hand.
 
 Positional and keyword based arguments syntax are similar to Excel syntax which allows users to use their prior knowledge when working with functions.
+
+You can read more about Fluent relationship with standards in the [[Fluent and Standards]] article.
 
 # Formatting Control
 
