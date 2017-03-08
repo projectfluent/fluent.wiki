@@ -1,7 +1,11 @@
 Project Fluent shares a lot of philosophy that drove the design of MessageFormat.
 It provides similar separation of concerns leaving variant selection logic in the hands of localizers, rather than developers, it aims to support rich grammatical features and it aims to be generic, technology independent solution that can be used in many different environments.
 
-At the same time, it does have a few fundamental differences:
+At the same time, it does have a few fundamental differences.
+
+As the authors of the proposal that challenges the industry standard, we believe the burden is on us to justify the effort and the cost it poses on the whole industry.
+
+Below, we listed significant differences between MessageFormat and Fluent:
 
 |                           | MessageFormat                          | Fluent                                        |
 |---------------------------|----------------------------------------|-----------------------------------------------|
@@ -10,6 +14,7 @@ At the same time, it does have a few fundamental differences:
 | Syntax scope              | per message                            | per list of messages (resource)               |
 | Error recovery            | fragile                                | resilient, strong recovery logic              |
 | Compound Messages         | none                                   | value + attributes per message                |
+| Multi-variant Messages    | none                                   | built-in support                |
 | Multiline                 | no explicit solution                   | built-in support                              |
 | BiDi                      | none                                   | bidirectional isolation                       |
 | Intl Formatters           | explicit                               | explicit and implicit                         |
@@ -83,6 +88,38 @@ confirm = Do you want to delete all your emails?
 <Dialog l10n-id="confirm" />
 
 ```
+
+# Multi-variant Messages
+
+Both, MessageFormat and Fluent support ability to branch the message value depending on a selector. In Fluent we call this a `SelectExpression` and it may look like this:
+
+```javascript
+portfolio-cta = { $gender ->
+    [male]   Take a look at his portfolio
+    [female] Take a look at her portfolio
+   *[neuter] Take a look at their portfolio
+}
+```
+
+Fluent also introduces one more way to branch a message value, without a selector:
+
+```javascript
+brand-name = {
+   *[nominative]   Firefox
+    [genitive]     Firefoksa
+    [dative]       Firefoxu
+    [accusative]   Firefox
+    [locative]     Firefoxu
+    [instrumental] Firefoxom
+}
+
+hello = Witaj w { brand-name[dative] }
+```
+
+In this scenario the message has multiple variants of it's value, but no selector expression. A message like that is not very useful for the developer, since if he requests it, the default (nominative) variant will be returned each time.
+
+But this message can be references from another message and in that case, the caller may specify which variant he's asking for.
+This enables constructing consistent and grammatically accurate interpolations.
 
 # Multiline / DOM Fragments
 
