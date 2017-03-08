@@ -60,6 +60,21 @@ MessageFormat follows the single-string-per-message paradigm that doesn't fit we
 Fluent introduces the concept of compound messages that translate well into HTML Elements, React Components, Web Components and other complex objects.
 With its syntax design choices, Fluent allows localizers to work with whole translation units and developers to bind one message to a single widget. That in turn, fits well with localization workflow cycle, updates, error recovery and aids localizers in keeping the translations consistent.
 
+Example:
+```javascript
+// fluent.js:
+
+// This is a comment applicable to the whole compound message
+confirm = Do you want to delete all your emails?
+    .ok     = Yes
+    .cancel = No
+
+// {React|Web}Component:
+
+<Dialog l10n-id="confirm" />
+
+```
+
 # Multiline / DOM Fragments
 
 MessageFormat multi-line support is complex and requires character escaping. That makes multi-line values impractical, increases the reliance on tooling and makes the syntax more fragile to errors.
