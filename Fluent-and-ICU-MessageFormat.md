@@ -47,6 +47,7 @@ It also enables referencing one message from another from within the syntax.
 
 MessageFormat is a strict format for what it accepts on the input and that, combined with a complex syntax makes the system relatively fragile.
 When translations come from non-technical people, any error on the input will completely reject the message with no logic for recovery. That means that any error on any level ends up with high-cost consequence in form of missing string in the product.
+On top of that, MessageFormat requires the user to encapsulate the messages in another format like `JSON` or `XML`. Those formats were not designed with error recovery in mind, which means that any error syntax on that level makes the whole resource file useless.
 
 Fluent, like CSS, follows [The Robustness Principle](https://en.wikipedia.org/wiki/Robustness_principle) aiming to be lenient in what it accepts and strict in what it produces.
 It degrades gracefully, throwing away only the minimal amount of syntax and and attempts to recover from errors on multiple levels.
