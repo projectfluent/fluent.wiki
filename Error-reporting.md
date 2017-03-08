@@ -32,7 +32,7 @@ The error display system in Fluent is shaped after [Rust](http://lucumr.pocoo.or
 An example of a command line error slice that could come our of the parser or other tool might look like this:
 ![](http://i.imgur.com/jyycq9p.png)
 
-The second level, is working together with the authors of CAD tools to make the parser provide enough information for advanced UI features aiding localizer in his work.
+The second level, is working together with the authors of CAT tools to make the parser provide enough information for advanced UI features aiding localizer in his work.
 
 An example of such task is providing a special UI for selecting the right accesskey attribute for a compound message used to translate a menu item:
 
