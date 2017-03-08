@@ -88,6 +88,43 @@ MessageFormat relies on developer to make all decisions about formatting.
 
 Fluent enables localizers to have limited control over selected subset of arguments to formatters. This means that, for example, the developer decides what currency the passed number is in, but the localizer can override the defaults on whether the currency should be displayed as a symbol or currency code.
 
+Below are examples of the three models of control over formatting:
+
+### Localizer driven
+```javascript
+// main.js:
+data = {
+  date: new Date(0)
+}
+
+// main.ftl:
+today = Today is { DATETIME($date, style: "long") }
+```
+
+### Developer driven
+```javascript
+// main.js:
+data = {
+  amount: Fluent.NumberArgument(value, { currency: "USD" })
+}
+
+// main.ftl:
+amount-owed = You owe { $amount }
+``` 
+
+### Mixed
+```javascript
+// main.js:
+data = {
+  amount: Fluent.NumberArgument(value, { currency: "USD" })
+}
+
+// main.ftl:
+amount-owed = You owe { NUMBER($amount, currencyDisplay: "code", useGrouping: "false") }
+```
+
+In the last case, Fluent controls which parameters can be overriden by the localizer.
+
 # Summary
 
 We believe that both Fluent API and syntax represent a substantial improvement over MessageFormat and justify it being a separate proposal for standardization of localization framework.
