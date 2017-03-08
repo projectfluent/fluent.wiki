@@ -34,7 +34,9 @@ Fluent syntax has been shaped after [TOML](https://github.com/toml-lang/toml), w
 It follows the [Principle of Least Power](https://www.w3.org/DesignIssues/Principles.html#PLP) aiming to enable users to read, edit and write FTL syntax with as minimum prior knowledge as possible.
 It also reuses concepts and syntactic choices from other technologies that the user may be familiar with like [Excel functions](https://support.office.com/en-us/article/Excel-functions-by-category-5f91f4e9-7b42-46d2-9bd1-63f26a86c0eb), JavaScript and algebra.
 
-Learn more about the syntax in the [Syntax Guide][] and try editing translations in the [online editor][].
+You can read more about the exact differences between MessageFormat and Fluent syntax in the [[MessageFormat vs Fluent Syntax]] article.
+
+Learn more about the Fluent syntax in the [Syntax Guide][] and try editing translations in the [online editor][].
 
 [Syntax Guide]: http://projectfluent.io/fluent/guide/
 [online editor]: http://projectfluent.io/play/
