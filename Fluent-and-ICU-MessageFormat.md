@@ -129,6 +129,13 @@ MessageFormat multi-line support is complex and requires character escaping. Tha
 
 Fluent has first class support for multi lines which is particularly important for cases like localization of whole DOM Fragments. That plays well with fluent-dom feature called [DOM Overlays](https://github.com/l20n/spec/blob/master/dom-overlays.markdown) which enable developers and localizers to easily work on complex semantic fragments.
 
+```
+download-block =
+    You can download { $brand-name } by clicking
+    on the <span>Download</span> button or read
+    the <a>release notes</a> to learn more.
+```
+
 # BiDi
 
 MessageFormat has not been designed with bidirectional text support in mind. It doesn't support scenarios where part of the string, for example external variable, comes in different direction than the string itself.
