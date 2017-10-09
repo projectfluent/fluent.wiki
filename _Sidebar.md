@@ -11,3 +11,4 @@
 # Comparisons
 [[Fluent and ICU MessageFormat]]<br />
 [[Fluent and L20n]]<br />
+[[Fluent vs gettext]]<br />
