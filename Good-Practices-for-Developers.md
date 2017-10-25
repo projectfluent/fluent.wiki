@@ -1,6 +1,10 @@
 This document outlines the good practices for making the code localizable with
 Fluent.
 
+  - [Prefer declarative over imperative](#prefer-declarative-over-imperative)
+  - [Prefer redundancy over being smart](#prefer-redundancy-over-being-smart)
+  - [Prefer separate messages over select expressions for app logic](#prefer-separate-messages-over-select-expressions-for-app-logic)
+
 
 ## Prefer declarative over imperative
 
