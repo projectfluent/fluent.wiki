@@ -38,8 +38,8 @@ You can read more about the exact differences between MessageFormat and Fluent s
 
 Learn more about the Fluent syntax in the [Syntax Guide][] and try editing translations in the [online editor][].
 
-[Syntax Guide]: http://projectfluent.io/fluent/guide/
-[online editor]: http://projectfluent.io/play/
+[Syntax Guide]: http://projectfluent.org/fluent/guide/
+[online editor]: http://projectfluent.org/play/
 
 # Syntax scope
 
