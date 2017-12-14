@@ -1,5 +1,5 @@
 This article is meant for developers looking into integrating Fluent into their codebases and workflows.
-For an introduction to our syntax, go to the [Fluent Syntax Guide](http://projectfluent.io/fluent/guide/).
+For an introduction to our syntax, go to the [Fluent Syntax Guide](http://projectfluent.org/fluent/guide/).
 
 Fluent is a platform-agnostic localization system. Our initial target platform selection is a good starting point for both, understanding how Fluent integrates into codebases and workflows, and how it should be ported to other platforms.
 
