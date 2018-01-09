@@ -60,9 +60,12 @@
     - Add test coverage
     - Dynamic references to messages
     - Experiment with parser combinators
+  - fluent-dom
+    - Document DOM overlays
   - fluent-react
     - Write a tutorial for fluent-react
     - Fix follow-ups to DOM overlays
+    - Allow async generateMessages
   - fluent (Rust)
     - Share test fixtures for parser with fluent.js and python-fluent
 
@@ -73,6 +76,7 @@
     - Semantic comments
     - Release 1.0 by the end of June.
   - fluent (JS)
+    - Linter
     - Pseudolocales
     - Error handling
   - fluent (Rust)
@@ -82,3 +86,4 @@
 
   - Fluent Syntax
     - List data type and list formatting
+    - Flattened nested variants
