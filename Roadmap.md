@@ -48,3 +48,31 @@
 * Release beta versions of Rust for JS and Rust
 
 </details>
+
+## 2018 Q1
+
+  - Fluent Syntax
+    - Release 0.5
+    - Improve the guide chapters about Functions
+  - Deprecate and archive L20n repos
+  - fluent (JS)
+    - Fix the autogeneration of Fluent docs
+    - Add test coverage
+    - Dynamic references to messages
+    - Experiment with parser combinators
+  - fluent-react
+    - Write a tutorial for fluent-react
+    - Fix follow-ups to DOM overlays
+  - fluent (Rust)
+    - Share test fixtures for parser with fluent.js and python-fluent
+
+## 2018 Q2
+
+  - Fluent Syntax
+    - Semantic comments
+    - Release 1.0.
+  - fluent (JS)
+    - Pseudolocales
+    - Error handling
+  - fluent (Rust)
+    - Error handling
