@@ -52,7 +52,7 @@
 ## 2018 Q1
 
   - Fluent Syntax
-    - Release 0.5
+    - Release 0.5 in January (the last major version before the stable 1.0)
     - Improve the guide chapters about Functions
   - Deprecate and archive L20n repos
   - fluent (JS)
@@ -69,10 +69,16 @@
 ## 2018 Q2
 
   - Fluent Syntax
+    - Release 0.6 if needed with improvements addressing feedback from developers and localizers using Fluent in Firefox.
     - Semantic comments
-    - Release 1.0.
+    - Release 1.0 by the end of June.
   - fluent (JS)
     - Pseudolocales
     - Error handling
   - fluent (Rust)
     - Error handling
+
+## 2018 Q3
+
+  - Fluent Syntax
+    - List data type and list formatting
