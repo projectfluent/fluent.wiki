@@ -55,11 +55,13 @@
     - Release 0.5 in January (the last major version before the stable 1.0)
     - Improve the guide chapters about Functions
   - Deprecate and archive L20n repos
+    - Release l20n.js 6.0 which uses `fluent` 0.6.
   - fluent (JS)
     - Fix the autogeneration of Fluent docs
     - Add test coverage
     - Dynamic references to messages
     - Experiment with parser combinators
+    - Release `fluent` 0.6 which supports both Syntax 0.4 and 0.5.
   - fluent-dom
     - Document DOM overlays
   - fluent-react
@@ -68,11 +70,12 @@
     - Allow async generateMessages
   - fluent (Rust)
     - Share test fixtures for parser with fluent.js and python-fluent
+    - Release fluent-rs 0.2 which supports Fluent Syntax 0.5
 
 ## 2018 Q2
 
   - Fluent Syntax
-    - Release 0.6 if needed with improvements addressing feedback from developers and localizers using Fluent in Firefox.
+    - Release 0.7 (skip 0.6) if needed with improvements addressing feedback from developers and localizers using Fluent in Firefox.
     - Semantic comments
     - Release 1.0 by the end of June.
   - fluent (JS)
