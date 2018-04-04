@@ -73,12 +73,10 @@
       - Dynamic references to messages
     - Release 1.0 by the end of June.
   - fluent (JS)
-    - Fix the autogeneration of Fluent docs
-    - Add test coverage
     - Experiment with parser combinators
-    - Error handling
+    - Optimistic runtime parser
+    - Propagate MessageContext errors
   - fluent-react
-    - Write a tutorial for fluent-react
     - Fix follow-ups to DOM overlays
     - Allow async generateMessages
   - Deprecate and archive L20n repos
@@ -93,8 +91,12 @@
   - Fluent Syntax 1.x
     - Semantic comments
   - Fluent (JS)
+    - Fix the autogeneration of Fluent docs
+    - Add test coverage
     - Pseudolocales
     - Linter
+  - fluent-react
+    - Write a tutorial for fluent-react
   - python-fluent
     - Linter
   - fluent (Rust)
