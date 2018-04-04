@@ -49,6 +49,9 @@
 
 </details>
 
+<details>
+<summary>2018 Q1</summary>
+
 ## 2018 Q1
 
   - Fluent Syntax
@@ -62,6 +65,7 @@
     - `attrs` prop
   - fluent (Rust)
     - Release fluent-rs 0.2 which supports Fluent Syntax 0.5
+</details>
 
 ## 2018 Q2
 
