@@ -78,14 +78,16 @@
     - Release 1.0 by the end of June.
   - fluent (JS)
     - Optimistic runtime parser
-    - Propagate MessageContext errors
+    - Report MessageContext resolution errors
+  - fluent-dom
+    - Experiment with mapContextAsync
   - fluent-react
     - Fix follow-ups to DOM overlays
     - Allow async generateMessages
   - Deprecate and archive L20n repos
     - Release l20n.js 6.0 which uses `fluent` 0.6.
   - Linting:
-    - Proper linter implementations are scheduled for Q3-Q4
+    - _Proper linter implementations are scheduled for Q3-Q4_ 
     - We'll add compare-locales checks to enable _some_ linting features in mozilla-central/try
     - Those checks will operate on Fluent AST and can be used as a base for the proper linter later on
 
