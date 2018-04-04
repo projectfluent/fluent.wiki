@@ -73,7 +73,6 @@
       - Dynamic references to messages
     - Release 1.0 by the end of June.
   - fluent (JS)
-    - Experiment with parser combinators
     - Optimistic runtime parser
     - Propagate MessageContext errors
   - fluent-react
@@ -90,7 +89,9 @@
 
   - Fluent Syntax 1.x
     - Semantic comments
+    - Use tree-sitter's parser instead of EBNF
   - Fluent (JS)
+    - Experiment with parser combinators
     - Fix the autogeneration of Fluent docs
     - Add test coverage
     - Pseudolocales
