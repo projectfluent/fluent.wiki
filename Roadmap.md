@@ -53,40 +53,58 @@
 
   - Fluent Syntax
     - Release 0.5 in January (the last major version before the stable 1.0)
-    - Improve the guide chapters about Functions
-  - Deprecate and archive L20n repos
-    - Release l20n.js 6.0 which uses `fluent` 0.6.
   - fluent (JS)
-    - Fix the autogeneration of Fluent docs
-    - Add test coverage
-    - Dynamic references to messages
-    - Experiment with parser combinators
     - Release `fluent` 0.6 which supports both Syntax 0.4 and 0.5.
   - fluent-dom
-    - Document DOM overlays
+    - DOM overlays v2
   - fluent-react
-    - Write a tutorial for fluent-react
-    - Fix follow-ups to DOM overlays
-    - Allow async generateMessages
+    - DOM Overlays for `fluent-react`
+    - `attrs` prop
   - fluent (Rust)
-    - Share test fixtures for parser with fluent.js and python-fluent
     - Release fluent-rs 0.2 which supports Fluent Syntax 0.5
 
 ## 2018 Q2
 
   - Fluent Syntax
-    - Release 0.7 (skip 0.6) if needed with improvements addressing feedback from developers and localizers using Fluent in Firefox.
-    - Semantic comments
+    - Release 0.7 (skip 0.6) with:
+      - Whitespace relaxation
+      - Newlines normalizatin
+    - Release 0.8 with:
+      - Dynamic references to messages
     - Release 1.0 by the end of June.
   - fluent (JS)
-    - Linter
-    - Pseudolocales
+    - Fix the autogeneration of Fluent docs
+    - Add test coverage
+    - Experiment with parser combinators
     - Error handling
-  - fluent (Rust)
-    - Error handling
+  - fluent-react
+    - Write a tutorial for fluent-react
+    - Fix follow-ups to DOM overlays
+    - Allow async generateMessages
+  - Deprecate and archive L20n repos
+    - Release l20n.js 6.0 which uses `fluent` 0.6.
+  - Linting:
+    - Proper linter implementations are scheduled for Q3-Q4
+    - We'll add compare-locales checks to enable _some_ linting features in mozilla-central/try
+    - Those checks will operate on Fluent AST and can be used as a base for the proper linter later on
 
 ## 2018 Q3
+
+  - Fluent Syntax 1.x
+    - Semantic comments
+  - Fluent (JS)
+    - Pseudolocales
+    - Linter
+  - python-fluent
+    - Linter
+  - fluent (Rust)
+    - Share test fixtures for parser with fluent.js and python-fluent
+    - Error handling
+
+## 2018 Q4
 
   - Fluent Syntax
     - List data type and list formatting
     - Flattened nested variants
+  - Linter
+    - `--autofix`
