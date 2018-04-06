@@ -11,6 +11,7 @@ Below, we listed significant differences between gettext and Fluent:
 | Argument bindings         | positional                   | key-based                          |
 | Translation invalidation  | fuzzy matched                   | id-change                          |
 | Data storage              | human-readable (.po) and compiled (.mo)      | human readable (.ftl)            |
+| External arguments        | none                         | rich support                        |
 | Plural support            | special-cased      | part of generic variant-selection syntax            |
 | Plural support span       | developer decision, spanning across translations | localizer decision, per locale |
 | Designed for       | C family of languages | Web, modern client-side languages |
@@ -41,6 +42,13 @@ The developer does not, and should not, be bothered with details of how such tra
 
 Gettext supports a limited set of internationalization features; notably - plural rules. But gettext support for plural rules is a special-cased addition on top of the original gettext syntax, and as such feels out of place and doesn't scale beyond plural rules.
 Fluent supports a generic concept of string variants that can be used in combination with a selector. Commonly, plural rule will be such a selector, but depending on grammatical features of a language there may be others as well, such as genders, declension or even environmental values such as time of the day or operating system, allowing localizers to easily design messages with multiple variants as they wish.
+
+# External arguments
+
+Gettext doesn't support external arguments, which means that string formatting doesn't include any parameter formatting. When needed, Gettext recommends returning a string that can be then passed to `printf` or to run `String.prototype.replace` on the result.
+
+Fluent support for external arguments is deeply rooted in the syntax. External arguments are not only interpolated, but can also be used to design message variants or be passed to builtin functions. That allows fluent localizers to construct much more fine tuned localizations.
+On top of that, Fluent places FSI/PDI markers around placebles to protect directionality isolation in bidirectional text and strongly discourages any manipulations on result strings reducing the burden on the developer.
 
 # Isolation of concerns
 
