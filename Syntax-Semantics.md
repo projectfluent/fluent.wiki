@@ -5,13 +5,13 @@ A collection of semantic rules which check validity of well-formed Fluent resour
 Well-formed Placeables:
 
     Placeable >
-        Expression
+        expression > Expression
 
 Invalid Placeables:
 
     Placeable >
-        AttributeExpression >
-            MessageReference
+        expression > AttributeExpression >
+            ref > MessageReference
 
 ## Selectors
 
@@ -24,4 +24,4 @@ Invalid Selectors:
 
     SelectExpression >
         selector > VariantExpression >
-            TermReference
+            ref > TermReference
