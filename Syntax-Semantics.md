@@ -36,7 +36,7 @@ Valid Select Expressions:
     SelectExpression > selector > StringExpression
     SelectExpression > selector > NumberExpression
     SelectExpression > selector > VariableReference
-    SelectExpression > selector > AttributeExpression > ref > VariableReference
+    SelectExpression > selector > AttributeExpression > ref > TermReference
     SelectExpression > selector > CallExpression
 
 Invalid Select Expressions:
