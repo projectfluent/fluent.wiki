@@ -1,6 +1,42 @@
 A collection of semantic rules which check validity of well-formed Fluent resources. The rules are defined using a CSS-like selector syntax.
 
-_This is a draft. The rules don't match the Syntax 0.6 AST._ 
+_This is a draft._
+
+## Patterns
+
+Well-formed Patterns:
+
+    Message.value > Pattern
+    Term.value > Pattern
+    Attribute.value > Pattern
+    Variant.value > Pattern
+
+Valid Patterns:
+
+    Message.value > Pattern
+    Term.value > Pattern
+    Attribute.value > Pattern
+    Variant.value > Pattern
+
+## VariantLists
+
+Well-formed VariantLists:
+
+    Message.value > VariantList
+    Term.value > VariantList
+    Attribute.value > VariantList
+    Variant.value > VariantList
+
+Valid VariantLists:
+
+    Term.value > VariantList
+    Term.attributes > Attribute.value > VariantList
+    VariantList.variants > Variant.value > VariantList
+
+Invalid VariantLists:
+
+    Message.value VariantList
+    SelectExpression.variants > Variant.value > VariantList
 
 ## Placeables
 
