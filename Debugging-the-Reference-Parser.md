@@ -2,7 +2,7 @@ Debugging the reference parser is easy!
 
 ### map(print)
 
-You can log the output of any parser with `map(print)`. In the following `identifier` parser, `map(print)` is ued three times to inspect the parsing result after each step:
+You can log the `Success` output of any parser with `map(print)`. In the following `identifier` parser, `map(print)` is ued three times to inspect the parsing result after each step:
 
 ```js
 let identifier =
@@ -37,6 +37,28 @@ The result for parsing the string `foo = Foo` is:
 ```
 ```
 "foo"
+```
+
+### bimap(print, print)
+
+`map(print)` only prints successful parses. In order to dive deeper into why something doesn't parse as expected, you'll likely want to see which parses fail. `bimap` takes two functions: one will be used to map the `Success` value and the other will map the `Failure` value.
+
+```js
+let identifier =
+    sequence(
+        charset("a-zA-Z"),
+        repeat(
+            charset("a-zA-Z0-9_-")))
+    .map(flatten(1))
+    .map(join)
+    .bimap(print, print);
+```
+
+The result for parsing the string `abć = ABĆ` is:
+
+```
+"ab"
+"regex did not match"
 ```
 
 ### bin/parse.mjs
