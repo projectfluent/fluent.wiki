@@ -2,7 +2,7 @@
   - Update `spec/CHANGELOG.md`.
   - Commit:
 
-        $ git commit -m "Fluent Syntax Spec X.Y.Z"
+        $ git commit -m "Fluent Syntax X.Y.Z"
 
   - Test and deploy the generated documentation:
  
