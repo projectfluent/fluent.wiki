@@ -3,7 +3,7 @@ Fluent.
 
   - [Prefer declarative over imperative](#prefer-declarative-over-imperative)
   - [Prefer WET over DRY](#prefer-wet-over-dry)
-  - [Prefer separate messages over select expressions for app logic](#prefer-separate-messages-over-select-expressions-for-app-logic)
+  - [Prefer separate messages over variants for UI logic](#prefer-separate-messages-over-variants-for-ui-logic)
 
 
 ## Prefer declarative over imperative
@@ -81,7 +81,7 @@ l10n.setAttributes(element, messages[notification.type]);
 ```
 
 
-## Prefer separate messages over select expressions for app logic
+## Prefer separate messages over variants for UI logic
 
 Only use select expressions when the language requires them; do not use select
 expressions if the app logic requires them. Select expressions and their
