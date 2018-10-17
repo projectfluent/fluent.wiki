@@ -2,7 +2,7 @@ This document outlines the good practices for making the code localizable with
 Fluent.
 
   - [Prefer declarative over imperative](#prefer-declarative-over-imperative)
-  - [Prefer WET over DRY](#prefer-WET-over-DRY)
+  - [Prefer WET over DRY](#prefer-wet-over-dry)
   - [Prefer separate messages over select expressions for app logic](#prefer-separate-messages-over-select-expressions-for-app-logic)
 
 
