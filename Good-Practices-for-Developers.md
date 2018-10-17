@@ -12,6 +12,7 @@ Fluent implementations usually offer a declarative API. In `fluent-dom` avoid
 the imperative `formatValue` method:
 
 ```js
+// ❌ Avoid the imperative APIs.
 let value = await l10n.formatValue("message-id");
 element.textContent = value;
 ```
@@ -19,6 +20,7 @@ element.textContent = value;
 Instead prefer the declarative `setAttributes` API:
 
 ```js
+// ✅ Declarative APIs are 👌.
 l10n.setAttributes(element, "message-id");
 ```
 
@@ -47,12 +49,15 @@ redundancy by repeating the common parts of translations in multiple messages.
 This is wrong:
 
 ```properties
+# ❌ Avoid splitting messages.
 reaction-thumbs-up = a thumbs up
 reaction-smiley-face = a smiley face
 reacted-with = { $user_name } has reacted with { $reaction_type }.
 ```
 
 ```js
+// ❌ Retrieving a translation in order to pass it into another
+// translation as an argument is a code smell.
 let reaction_type = notification.type === "THUMBS_UP"
     ? l10n.formatValue("reaction-thumbs-up")
     : l10n.formatValue("reaction-smiley-face");
@@ -62,17 +67,23 @@ l10n.setAttributes(element, "reacted-with", {reaction_type});
 This is better because it avoids the imperative call to `formatValue`:
 
 ```properties
+# ✅ Redundancy helps localizers understand each message in full.
 reacted-with-thumbs-up = { $user_name } has reacted with a thumbs up.
 reacted-with-smiley-face = { $user_name } has reacted with a smiley face.
 ```
 
 ```js
+// ✅ Let `l10n` handle setting the value of `element`. This also ensures
+// that the element is re-translated when the user's language changes.
 l10n.setAttributes(element, `reacted-with-${notification.type}`);
 ```
 
 This is best because it improves the `grep`-ability of the code:
 
 ```js
+// ✅ You can now run `grep` to find references to these messages.
+// This is super useful when the identifier needs to change or when
+// you want to remove this message altogether.
 let messages = {
     THUMBS_UP: "reacted-with-thumbs-up",
     SMILEY_FACE: "reacted-with-smiley-face",
@@ -83,15 +94,17 @@ l10n.setAttributes(element, messages[notification.type]);
 
 ## Prefer separate messages over variants for UI logic
 
-Only use select expressions when the language requires them; do not use select
-expressions if the app logic requires them. Select expressions and their
-variants are optional and private; some languages might choose to not implement
-variants at all.
+If the UI requires branching, use separate messages and choose the right one in the code. Only use select expressions and variants when the language grammar or style requires them. Do not use variants for the UI logic. Variants are private to localizations; some languages might choose to have different variants or to not implement them at all. 
 
-This is OK because `his`, `her` and `their` are required by the English
-grammar:
+The rule of thumb is:
+
+> Use variants only if the default variant makes sense to all possible values of the selector.
+
+The following example is OK because `his`, `her` and `their` are required by the English grammar. If there's a problem with the value of `$other_user_gender`, the default variant will result in an acceptable translation:
 
 ```properties
+# ✅ The `his`, `her`, `their` variants are language-specific.
+# The default variant works for all values of the selector.
 shared-schedule =
     { $other_user_name } has shared { $other_user_gender ->
         [male] his
@@ -100,10 +113,10 @@ shared-schedule =
     } schedule with you.
 ```
 
-This is wrong because `THUMBS_UP` and `SMILEY_FACE` are required by the app and
-choosing one of them as the default variant doesn't make much sense:
+This is wrong because `THUMBS_UP` and `SMILEY_FACE` are required by the UI and choosing one of them as the default variant doesn't make sense:
 
 ```properties
+# ❌ The variants here are UI-specific.
 reacted-with =
     { $user_name } has reacted with { $reaction_type ->
        *[THUMBS_UP] a thumbs up
@@ -114,6 +127,9 @@ reacted-with =
 This is also wrong because `add` and `remove` are required by the app:
 
 ```properties
+# ❌ The variants are UI-specific.
+# Displaying the default variant in case of a problem with the selector
+# may lead to data loss! 
 item-action =
     Are you sure you want to { $action ->
        *[add] add
@@ -121,14 +137,13 @@ item-action =
     } this item?
 ```
 
-The default variant (here: `*[add]`) should make at least some sense for all
-possible values of the selector (`$action`). In the snippet above showing the
-default variant in case of a problem with `$action` can lead to data loss.
+The default variant (here: `*[add]`) should make at least some sense for all possible values of the selector (`$action`). In the snippet above showing the default variant in case of a problem with `$action` can lead to data loss.
 
-Use separate messages to make sure all localizations have translations for all
-the cases required by the app. This is the fix:
+Use separate messages to make sure all localizations have translations for all the cases required by the app. This is the fix:
 
 ```properties
+# ✅ Separate message mean that tools can easily verify that all locales
+# have translated all possible cases.
 item-add = Are you sure you want to add this item?
 item-del = Are you sure you want to remove this item?
 ```
@@ -136,6 +151,10 @@ item-del = Are you sure you want to remove this item?
 One more example. This is OK:
 
 ```properties
+# ✅ All variants are language-specific. The [0] variant adds
+# flavor to the translation. The default variant still works 
+# for all values of the selector, even if "0 new notifications"
+# sounds a bit off.
 new-notifications =
     { $num ->
         [0] No new notifications.
@@ -148,6 +167,8 @@ This is wrong because the `0` case serves a different purpose than the two
 other variants.
 
 ```properties
+# ❌ The [0] variant should be a separate message. It serves
+# a different purpose in the UI than the other variants.
 items-selected =
     { $num ->
         [0] Select items.
@@ -160,7 +181,9 @@ Some locales might not even define the `0` case and by Fluent's design there's
 no way of detecting it because variants are private. This is the fix:
 
 ```properties
+# ✅ Separate messages which serve different purposes.
 items-select = Select items
+# ✅ The default variant works for all values of the selector.
 items-selected =
     { $num ->
         [one] One item selected.
