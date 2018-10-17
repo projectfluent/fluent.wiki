@@ -2,7 +2,7 @@ This document outlines the good practices for making the code localizable with
 Fluent.
 
   - [Prefer declarative over imperative](#prefer-declarative-over-imperative)
-  - [Prefer redundancy over being smart](#prefer-redundancy-over-being-smart)
+  - [Prefer WET over DRY](#prefer-WET-over-DRY)
   - [Prefer separate messages over select expressions for app logic](#prefer-separate-messages-over-select-expressions-for-app-logic)
 
 
@@ -35,7 +35,9 @@ a one-off and doesn't persist in the UI so there's usually no need to
 re-translate it on language change.)
 
 
-## Prefer redundancy over being smart
+## Prefer WET over DRY
+
+WET stands for _Write Everything Twice_. It's the opposite of _Don't Repeat Yourself_.
 
 It's tempting to abstract common parts of translations via parametrization.
 Resist the temptation: it obfuscates the translations and makes it harder for
