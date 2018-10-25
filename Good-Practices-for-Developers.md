@@ -98,7 +98,7 @@ If the UI requires branching, use separate messages and choose the right one in 
 
 The rule of thumb is:
 
-> Use variants only if the default variant makes sense to all possible values of the selector.
+> Use variants only if the default variant makes sense for all possible values of the selector.
 
 The following example is OK because `his`, `her` and `their` are required by the English grammar. If there's a problem with the value of `$other_user_gender`, the default variant will result in an acceptable translation:
 
