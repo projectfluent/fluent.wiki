@@ -9,13 +9,14 @@ Below, we listed significant differences between MessageFormat and Fluent:
 
 |                           | MessageFormat                          | Fluent                                        |
 |---------------------------|----------------------------------------|-----------------------------------------------|
-| API design focus          | C++ and Java                           | the Web, JavaScript, Python and Rust          |
+| API Design Focus          | C++ and Java                           | the Web, JavaScript, Python and Rust          |
 | Syntax                    | focus on conciseness                   | focus on readability                          |
-| Syntax scope              | per message                            | per list of messages (resource)               |
-| Error recovery            | fragile                                | resilient, strong recovery logic              |
+| Syntax Scope              | per message                            | per list of messages (resource)               |
+| Comments                  | none                                   | built-in |
+| Message References        | none                                 | built-in (messages can reference other messages)|
 | Compound Messages         | none                                   | value + attributes per message                |
-| Multi-variant Messages    | none                                   | built-in support                |
-| Multiline                 | no explicit solution                   | built-in support                              |
+| Multi-variant Messages    | none                                   | built-in |
+| Multiline                 | no explicit solution                   | built-in |
 | BiDi                      | none                                   | bidirectional isolation                       |
 | Intl Formatters           | explicit                               | explicit and implicit                         |
 | Formatting Control        | only the developer controls formatting | localizer has limited control over formatting |
