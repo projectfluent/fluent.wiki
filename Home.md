@@ -1,4 +1,8 @@
-Fluent is a localization system designed to unleash the expressive power of natural language translations. 
+## Quick Start
+
+Fluent is a family of localization specifications, implementations and good practices developed by Mozilla. We’re inviting translation tool authors to try it out. Please use [GitHub issues](https://github.com/projectfluent/fluent/issues) or visit the [Fluent Discourse](https://discourse.mozilla.org/c/fluent) to provide feedback.
+
+The formal definition of the grammar can be found in the [spec/](https://github.com/projectfluent/fluent/tree/master/spec) directory, together with documents outlining good practices, validation rules, and the compatibility strategy for future releases.
 
 ## Background
 
