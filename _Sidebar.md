@@ -1,6 +1,4 @@
 ## [[Home]]<br />
-[[Get Started]]<br />
-[[Integrating Fluent]]<br />
 
 ## Design
 [[Design Principles]]<br />
@@ -15,3 +13,7 @@
 [[Fluent and ICU MessageFormat]]<br />
 [[Fluent and L20n]]<br />
 [[Fluent vs gettext]]<br />
+
+## Integrating Fluent
+[[Integrating Fluent — Overview]]<br />
+[[Integrating Fluent — Use Cases]]<br />
