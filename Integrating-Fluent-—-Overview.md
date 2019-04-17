@@ -3,7 +3,7 @@ For an introduction to our syntax, go to the [Fluent Syntax Guide](http://projec
 
 Fluent is a platform-agnostic localization system. Our initial target platform selection is a good starting point for both, understanding how Fluent integrates into codebases and workflows, and how it should be ported to other platforms.
 
-In the tutorial below, we focus on three targets - a Web application, a React application and a JS application. For other platforms and use cases, consult [Integrating-Fluent](https://github.com/projectfluent/fluent/wiki/Integrating-Fluent).
+In the tutorial below, we focus on three targets - a Web application, a React application and a JS application. For other platforms and use cases, consult [[Integrating Fluent — Use Cases]].
 
 
 # Declarative vs. Imperative
