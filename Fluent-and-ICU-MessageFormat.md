@@ -107,7 +107,7 @@ portfolio-cta = { $gender ->
 Fluent also introduces one more way to branch a message value, without a selector:
 
 ```javascript
-brand-name = {
+brand-name = { $case ->
    *[nominative]   Firefox
     [genitive]     Firefoksa
     [dative]       Firefoxu
@@ -116,7 +116,7 @@ brand-name = {
     [instrumental] Firefoxom
 }
 
-hello = Witaj w { brand-name[dative] }
+hello = Witaj w { brand-name(case: "dative") }
 ```
 
 In this scenario the message has multiple variants of it's value, but no selector expression. A message like that is not very useful for the developer, since if he requests it, the default (nominative) variant will be returned each time.
