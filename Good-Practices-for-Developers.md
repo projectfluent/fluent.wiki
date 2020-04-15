@@ -100,6 +100,10 @@ The rule of thumb is:
 
 > Use variants only if the default variant makes sense for all possible values of the selector.
 
+Or, another way to phrase this could be:
+
+> When using variants, keep in mind that other languages may collapse them into a single variant due to their grammar.
+
 The following example is OK because `his`, `her` and `their` are required by the English grammar. If there's a problem with the value of `$other_user_gender`, the default variant will result in an acceptable translation:
 
 ```properties
