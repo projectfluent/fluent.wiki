@@ -6,7 +6,7 @@ Fluent is a platform-agnostic localization system. Our initial target platform s
 In the tutorial below, we focus on three targets - a Web application, a React application and a JS application. For other platforms and use cases, consult [[Integrating Fluent — Use Cases]].
 
 
-# Declarative vs. Imperative
+## Declarative vs. Imperative
 
 All user interface models can be divided into declarative and imperative. Declarative markup describes the user interface with a dataset, while imperative introduces it via running code.
 
@@ -28,11 +28,11 @@ console.log("You have 5 unread messages.");
 
 Fluent aims to support both models, but strongly recommends describing user interfaces using the declarative approach.
 
-# JavaScript
+### JavaScript
 
 In cases where the UI is built imperatively via running code, Fluent provides a low and high level translation APIs.
 
-## Low level API
+### Low level API
 
 The low level API is meant to be simple, yet provide all features of Fluent, while the high level adds more sophisticated features such as asynchronous language fallbacking.
 
@@ -61,7 +61,7 @@ The core API is intentionally not opinionated and does not handle aspects such a
 
 For an example of the low level API see the JS implementation: [`@fluent/bundle`](https://github.com/projectfluent/fluent.js/tree/master/fluent-bundle).
 
-## High level API
+### High level API
 
 Higher level API, an example of which is a `Localization` class in the `fluent-dom` package is wrapping the low level API offering hooks use for resource loading, language negotiation and lazy language fallbacking.
 
@@ -104,7 +104,7 @@ The example above is both lazy and asynchronous, but depending on your project r
 
 For more examples of `Localization` and `DOMLocalization`, see [`fluent-dom` README](https://github.com/projectfluent/fluent.js/blob/master/fluent-dom/README.md).
 
-# HTML
+## HTML
 
 In the declarative approach, Fluent introduces a binding between a UI widget and its localizations in form of a unique identifier. In HTML we chose `data-l10n-id` (although using namespaces [has been considered](https://github.com/projectfluent/fluent/issues/54)), but each environment may chose their own binding scheme.
 
@@ -129,7 +129,7 @@ This model is very flexible and allows for very rich error recovery.
 
 For more examples, see [`fluent-web` README](https://github.com/projectfluent/fluent.js/blob/master/fluent-web/README.md).
 
-# React
+## React
 
 `fluent-react` is an example of how we envision Fluent fitting into an existing UI framework workflow, and you'll find it similar to the examples above with a focus on declarative UI approach.
 
