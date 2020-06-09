@@ -64,22 +64,27 @@ The low level API is meant to be simple, yet provide all features of Fluent, whi
 Example of the Fluent API:
 
 ```js
-const ctx = new MessageContext(["de"]);
-ctx.addMessages(`
+let resource = new FluentResource(`
 hello-world = Hello World
-unread-msgs = You have { $unreadCount ->
-  [one] unread message
- *[other] unread messages
+unread-messages = You have { $unreadCount ->
+    [one] unread message
+   *[other] unread messages
 }
 `);
 
-console.log(ctx.formatValue("hello-world");
-console.log(ctx.formatValue("unread-msg", { unreadCount: 5 }));
+let bundle = new FluentBundle(["en"]);
+bundle.addResource(resource);
+
+let helloWorld = bundle.getMessage("hello-world");
+console.log(bundle.formatPattern(helloWorld.value));
+
+let unreadMessages = bundle.getMessage("unread-messages");
+console.log(bundle.formatPattern(unreadMessages.value, {unreadCount: 5}));
 ```
 
-The core API is intentionally not opinionated and does not handle aspects such as loading .ftl files in order to keep it open to fit into any software model and allow users to select how and when they want to generate and store `MessageContext` objects.
+The core API is intentionally not opinionated and does not handle aspects such as loading .ftl files in order to keep it open to fit into any software model and allow users to select how and when they want to generate and store `FluentBundle` objects.
 
-For more examples of the low level API see [`fluent` README](https://github.com/projectfluent/fluent.js/tree/master/fluent).
+For an example of the low level API see the JS implementation: [`@fluent/bundle`](https://github.com/projectfluent/fluent.js/tree/master/fluent-bundle).
 
 ## High level API
 
