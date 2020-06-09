@@ -28,7 +28,7 @@ console.log("You have 5 unread messages.");
 
 Fluent aims to support both models, but strongly recommends describing user interfaces using the declarative approach.
 
-### JavaScript
+## JavaScript
 
 In cases where the UI is built imperatively via running code, Fluent provides a low and high level translation APIs.
 
@@ -68,28 +68,22 @@ Higher level API, an example of which is a `Localization` class in the `@fluent/
 An example of such API use:
 
 ```js
-// Boilerplate code:
-const l10n = new Localization(["fr-CA", "fr", "de", "en"]);
+const AVAILABLE_LANGS = ["de", "en", "fr"];
 
-function async *generateBundles(resourceIds) {
-  let languages = await negotiateLanguages(requested, available);
-
+async function * generateBundles(resourceIds) {
+  let languages = negotiateLanguages(navigator.languages, AVAILABLE_LANGS);
   for (const lang of languages) {
-    let budnle = new FluentBundle(lang);
-
-    for (const resourceId of resourceIds) {
+    let bundle = new FluentBundle(lang);
+    for (let resourceId of resourceIds) {
       let source = await loadFile(resourceId);
       let resource = new FluentResource(source);
       bundle.addResource(resource);
     }
-
     yield bundle;
   }
 }
 
-// Running code:
-
-let l10n = new Localization(document, [
+let l10n = new Localization([
   '/browser/main.ftl',
 ], generateBundles);
 
