@@ -28,32 +28,7 @@ console.log("You have 5 unread messages.");
 
 Fluent aims to support both models, but strongly recommends describing user interfaces using the declarative approach.
 
-# HTML
-
-In the declarative approach, Fluent introduces a binding between a UI widget and its localizations in form of a unique identifier. In HTML we chose `data-l10n-id` (although using namespaces [has been considered](https://github.com/projectfluent/fluent/issues/54)), but each environment may chose their own binding scheme.
-
-An example of such binding is:
-
-```
-hello-world = Hello World
-click-button = Click me
-    .title = Click to open a menu
-    .accesskey = C
-```
-
-```html
-<header>
-  <h1 data-l10n-id="hello-world"></h1>
-  <button data-l10n-id="click-button"></button>
-</header>
-```
-
-All other declarative markup languages can use analogous binding schemes to describe a relation between a UI widget and its translations.
-This model is very flexible and allows for very rich error recovery.
-
-For more examples, see [`fluent-web` README](https://github.com/projectfluent/fluent.js/blob/master/fluent-web/README.md).
-
-# JS
+# JavaScript
 
 In cases where the UI is built imperatively via running code, Fluent provides a low and high level translation APIs.
 
@@ -128,6 +103,31 @@ The `generateMessages` generator function allows for maximum flexibility when in
 The example above is both lazy and asynchronous, but depending on your project requirements and environment you may alter it to your needs.
 
 For more examples of `Localization` and `DOMLocalization`, see [`fluent-dom` README](https://github.com/projectfluent/fluent.js/blob/master/fluent-dom/README.md).
+
+# HTML
+
+In the declarative approach, Fluent introduces a binding between a UI widget and its localizations in form of a unique identifier. In HTML we chose `data-l10n-id` (although using namespaces [has been considered](https://github.com/projectfluent/fluent/issues/54)), but each environment may chose their own binding scheme.
+
+An example of such binding is:
+
+```
+hello-world = Hello World
+click-button = Click me
+    .title = Click to open a menu
+    .accesskey = C
+```
+
+```html
+<header>
+  <h1 data-l10n-id="hello-world"></h1>
+  <button data-l10n-id="click-button"></button>
+</header>
+```
+
+All other declarative markup languages can use analogous binding schemes to describe a relation between a UI widget and its translations.
+This model is very flexible and allows for very rich error recovery.
+
+For more examples, see [`fluent-web` README](https://github.com/projectfluent/fluent.js/blob/master/fluent-web/README.md).
 
 # React
 
