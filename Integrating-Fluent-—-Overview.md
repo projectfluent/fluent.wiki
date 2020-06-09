@@ -117,10 +117,9 @@ click-button = Click me
 </header>
 ```
 
-All other declarative markup languages can use analogous binding schemes to describe a relation between a UI widget and its translations.
-This model is very flexible and allows for very rich error recovery.
+All other declarative markup languages can use analogous binding schemes to describe a relation between a UI widget and its translations. This model is very flexible and allows for very rich error recovery.
 
-For more examples, see [`fluent-web` README](https://github.com/projectfluent/fluent.js/blob/master/fluent-web/README.md).
+For more examples, see the experimental [`@fluent/web` package](https://github.com/projectfluent/fluent-web).
 
 ## React
 
