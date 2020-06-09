@@ -103,7 +103,7 @@ In the declarative approach, Fluent introduces a binding between a UI widget and
 
 An example of such binding is:
 
-```
+```properties
 hello-world = Hello World
 click-button = Click me
     .title = Click to open a menu
@@ -123,12 +123,12 @@ For more examples, see the experimental [`@fluent/web` package](https://github.c
 
 ## React
 
-`fluent-react` is an example of how we envision Fluent fitting into an existing UI framework workflow, and you'll find it similar to the examples above with a focus on declarative UI approach.
+`@fluent/react` is an example of how we envision Fluent fitting into an existing UI framework workflow, and you'll find it similar to the examples above with a focus on declarative UI approach.
 
 In case of React, we use higher-order components to create bindings between the declarative UI and localizations. An example of such binding looks like this:
 
-```react
-export default function App() {
+```jsx
+export function App() {
   return (
     <div>
       <Localized id="title">
@@ -141,4 +141,4 @@ export default function App() {
 
 You may recognize the idea of the binding from the HTML example, but it's heavily adapted to the React workflow. Fluent can be fit into many different frameworks by using the low level API and building a higher level bindings on top of it.
 
-For more examples, take a look at the [examples section](https://github.com/projectfluent/fluent.js/tree/master/fluent-react/examples) of the fluent-react package.
+For more information, refer to the [@fluent/react](https://github.com/projectfluent/fluent.js/tree/master/fluent-react) package docs.
