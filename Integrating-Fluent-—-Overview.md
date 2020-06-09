@@ -32,7 +32,7 @@ Fluent aims to support both models, but strongly recommends describing user inte
 
 In cases where the UI is built imperatively via running code, Fluent provides a low and high level translation APIs.
 
-### Low level API
+### Low-Level API
 
 The low level API is meant to be simple, yet provide all features of Fluent, while the high level adds more sophisticated features such as asynchronous language fallbacking.
 
@@ -61,48 +61,47 @@ The core API is intentionally not opinionated and does not handle aspects such a
 
 For an example of the low level API see the JS implementation: [`@fluent/bundle`](https://github.com/projectfluent/fluent.js/tree/master/fluent-bundle).
 
-### High level API
+### High-Level API
 
-Higher level API, an example of which is a `Localization` class in the `fluent-dom` package is wrapping the low level API offering hooks use for resource loading, language negotiation and lazy language fallbacking.
+Higher level API, an example of which is a `Localization` class in the `@fluent/dom` package is wrapping the low level API offering hooks use for resource loading, language negotiation and lazy language fallbacking.
 
 An example of such API use:
 
 ```js
-
 // Boilerplate code:
 const l10n = new Localization(["fr-CA", "fr", "de", "en"]);
 
-function async *generateMessages(resourceIds) {
-  const languages = await negotiateLanguages(requested, available);
+function async *generateBundles(resourceIds) {
+  let languages = await negotiateLanguages(requested, available);
 
   for (const lang of languages) {
-    const ctx = new MessageContext(lang);
+    let budnle = new FluentBundle(lang);
 
     for (const resourceId of resourceIds) {
-      const source = await loadFile(resourceId);
-      ctx.addMessages(source);
+      let source = await loadFile(resourceId);
+      let resource = new FluentResource(source);
+      bundle.addResource(resource);
     }
 
-    yield ctx;
+    yield bundle;
   }
 }
 
 // Running code:
 
-
-const l10n = new Localization(document, [
+let l10n = new Localization(document, [
   '/browser/main.ftl',
-], generateMessages);
+], generateBundles);
 
-const msg = await l10n.formatValue('hello-world');
+let msg = await l10n.formatValue('hello-world');
 console.log(msg);
 ```
 
-The `generateMessages` generator function allows for maximum flexibility when integrating the system into your workflow, but will probably be written once per application, and only the last 10 lines of the example represent what the developer will work with.
+The `generateBundles` generator function allows for maximum flexibility when integrating the system into your workflow, but will probably be written once per application, and only the last 10 lines of the example represent what the developer will work with.
 
 The example above is both lazy and asynchronous, but depending on your project requirements and environment you may alter it to your needs.
 
-For more examples of `Localization` and `DOMLocalization`, see [`fluent-dom` README](https://github.com/projectfluent/fluent.js/blob/master/fluent-dom/README.md).
+For more information about `Localization` and `DOMLocalization`, see [`@fluent/dom`](https://github.com/projectfluent/fluent.js/blob/master/fluent-dom/README.md).
 
 ## HTML
 
