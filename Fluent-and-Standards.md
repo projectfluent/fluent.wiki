@@ -57,7 +57,7 @@ The relationship between Project Fluent data format and MessageFormat [is docume
 ## Localization strategies
 
 The core of the Project Fluent stays fairly unopinionated when it comes to localization strategies. We keep it pretty plain and straightforward to bind into different front-end flows. 
-At the same time we focus on developing Project Fluent as a stepping stone toward an opinionated localization strategy proposal designed in Mozilla, codenamed [L20n](http://www.l20n).
+At the same time we focus on developing Project Fluent as a stepping stone toward an opinionated localization strategy proposal designed in Mozilla, codenamed L20n.
 The relationship between Project Fluent and L20n [is documented here](https://github.com/projectfluent/fluent/wiki/Fluent-and-L20n).
 
 ## Language negotiation
