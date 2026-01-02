@@ -45,4 +45,4 @@ _Solution_:  None yet. Fluent is designed to be agnostic with regards to the loc
 
 _Problem_: You'd like to have a nice tool for localizing Fluent translation files.  Your localizers are not developers and they prefer easy-to-use GUI <acronym title="Computer-Assisted Translation">CAT</acronym> tools.
 
-_Solution_:  Mozilla develops [Pontoon](https://pontoon.mozilla.org/) which is a beautiful and usable web-based translation tool.  Fluent support in Pontoon is [on the way](https://github.com/mozilla/pontoon/pull/518).
+_Solution_:  Mozilla develops [Pontoon](https://pontoon.mozilla.org/) which is a beautiful and usable web-based translation tool, and full support for Fluent.
